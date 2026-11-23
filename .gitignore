@@ -12,3 +12,7 @@ desktop.ini
 
 # Fichiers sources de Cyrielle (portfolio PDF, images d'origine) : jamais publiés
 ref/
+
+# Identité de la marque (logos, charte graphique) : fichiers de travail de
+# Cyrielle, pas des pages du site. Jamais publiés.
+marque/

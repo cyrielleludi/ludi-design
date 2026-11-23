@@ -228,9 +228,10 @@ p, li { text-wrap: pretty; }
   font-weight: 400;
 }
 
+/* Le nom du logo : Instrument Serif droit (Regular), pas en italique. Les
+   mêmes proportions servent aux fichiers du logo (dossier marque/). */
 .home__id-name {
   font-family: var(--serif);
-  font-style: italic;
   font-size: 24px;
   line-height: 1;
 }
