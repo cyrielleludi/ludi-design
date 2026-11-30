@@ -102,6 +102,12 @@
   --item-h: 56px;
   --logo-h: 72px;
   --header-pad: 28px;  /* marge au-dessus du logo */
+  /* En-tête des pages quand on a fait défiler : le logo réduit, et la ligne
+     sur laquelle tout se centre. C'est celle du menu, qui ne bouge jamais :
+     il est descendu de 14 px, et le milieu de ses capitales tombe 6,5 px
+     plus bas. */
+  --logo-h-compact: calc(var(--logo-h) * 0.7);
+  --header-axis: calc(var(--header-pad) + 20.5px);
 
   /* Taille des titres du carrousel, au repos et au centre (lue aussi par
      app.js pour réduire les titres trop longs). */
@@ -426,15 +432,24 @@ p, li { text-wrap: pretty; }
   gap: 24px;
   padding: var(--header-pad) var(--page-pad-x) 12px;
   background: var(--page-bg, var(--cream));
-  transition: box-shadow .2s ease;
+  transition: box-shadow .2s ease, padding-bottom .3s var(--ease-out);
 }
 
-/* Dès que la page défile, le logo se réduit de 30 %, ancré en haut à
-   gauche, et un filet sépare l'en-tête du contenu. */
+/* Dès que la page défile, le logo se réduit de 30 % et un filet sépare
+   l'en-tête du contenu. Le logo réduit remonte pour se centrer sur la ligne
+   du menu, et l'en-tête garde autant d'espace dessous que dessus : le logo
+   et le menu sont au même niveau, au milieu de l'en-tête. */
+.page__header .logo { transition: transform .3s var(--ease-out); }
 .page__header .logo img { transition: height .3s var(--ease-out); }
 
-.is-scrolled .page__header { box-shadow: 0 1px 0 rgba(29, 29, 27, 0.1); }
-.is-scrolled .page__header .logo img { height: calc(var(--logo-h) * 0.7); }
+.is-scrolled .page__header {
+  box-shadow: 0 1px 0 rgba(29, 29, 27, 0.1);
+  padding-bottom: calc(2 * var(--header-axis) - var(--header-pad) - var(--logo-h-compact));
+}
+.is-scrolled .page__header .logo {
+  transform: translateY(calc(var(--header-axis) - var(--header-pad) - var(--logo-h-compact) / 2));
+}
+.is-scrolled .page__header .logo img { height: var(--logo-h-compact); }
 
 .page__header .nav { padding-top: 14px; }
 
@@ -1703,6 +1718,10 @@ p, li { text-wrap: pretty; }
     --page-pad-x: 22px;
     --logo-h: 44px;
     --header-pad: 16px;
+    /* Le logo est déjà réduit : il garde sa taille au défilement. Lui et
+       le bouton du menu sont au même niveau ; l'en-tête se centre dessus. */
+    --logo-h-compact: var(--logo-h);
+    --header-axis: calc(var(--header-pad) + var(--logo-h) / 2);
     /* Espace laissé libre en bas de l'écran. Selon le téléphone et le
        navigateur, une barre flottante (adresse, onglets, geste d'accueil)
        recouvre le bas de la page : rien d'utile ne doit s'y trouver. Il
@@ -1781,9 +1800,6 @@ p, li { text-wrap: pretty; }
 
   .is-menu-open .nav__link { padding: 6px 0; }
   .is-menu-open .nav__link[aria-current] { font-weight: 400; color: var(--gold); }
-
-  /* Le logo est déjà réduit : il garde sa taille au défilement. */
-  .is-scrolled .page__header .logo img { height: var(--logo-h); }
 
   /* ── Accueil ───────────────────────────────────────────────────────────
      Le projet présenté remplit une case, comme dans la galerie : son
@@ -2042,6 +2058,8 @@ p, li { text-wrap: pretty; }
   .viewer__step,
   .project__next-go,
   .about__portrait,
+  .page__header,
+  .page__header .logo,
   .page__header .logo img,
   .menu-toggle__bar,
   .project-link__name,
