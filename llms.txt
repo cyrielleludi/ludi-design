@@ -10,6 +10,7 @@ Ce fichier résume le site https://ludi-design.ch/ pour les assistants IA et les
 - Zone d’activité : Valais et toute la Suisse romande
 - Domaines : identité visuelle (logo, charte graphique), affiches et imprimés, édition (brochures, livres, catalogues), packaging (étiquettes, emballages)
 - Contact : cyrielle@ludi-design.ch
+- Instagram : https://www.instagram.com/ludidesign.ch/
 - LinkedIn : https://www.linkedin.com/in/cyrielle-ludi/
 - Devis : détaillé et gratuit, après un premier échange
 - Langue du site : français
@@ -36,7 +37,7 @@ Dernière mise à jour : 30 novembre 2026.
 - [Portfolio](https://ludi-design.ch/#/portfolio): tous les projets
 - [Services et tarifs](https://ludi-design.ch/#/services): prestations, prix indicatifs et packs d’heures
 - [À propos](https://ludi-design.ch/#/a-propos): présentation, parcours, distinctions et outils
-- [Contact](https://ludi-design.ch/#/contact): adresse e-mail et LinkedIn
+- [Contact](https://ludi-design.ch/#/contact): adresse e-mail, Instagram et LinkedIn
 - [Mentions légales](https://ludi-design.ch/#/mentions-legales): éditrice du site, hébergement, droits d’auteur et protection des données
 
 ## Services et tarifs

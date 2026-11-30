@@ -1459,7 +1459,8 @@ p, li { text-wrap: pretty; }
   padding-block: 13px;
 }
 
-.about__links span { margin: 0 6px; }
+.about__links span,
+.simple__links span { margin: 0 6px; }
 
 .about__links a,
 .about__list a {
@@ -1891,8 +1892,9 @@ p, li { text-wrap: pretty; }
      au-dessus de la barre du navigateur. */
   .viewer__bar { bottom: calc(20px + var(--floor)); }
 
-  /* Pages intérieures */
-  .page { padding-bottom: 10px; }
+  /* Pages intérieures : en fin de page, le pied de page s'arrête au-dessus
+     de la barre du navigateur. */
+  .page { padding-bottom: calc(10px + var(--floor)); }
 
   .project { margin-top: 28px; }
   .boards { margin-top: 36px; }
@@ -1997,9 +1999,11 @@ p, li { text-wrap: pretty; }
 @media (max-width: 520px) {
   .mail { font-size: 25px; }
 
-  /* Liens du pied de page un peu plus serrés : l'e-mail, LinkedIn et les
-     mentions légales tiennent sur une ligne dès 360px de large. */
+  /* Pied de page sur deux lignes : l'adresse e-mail seule, puis les liens
+     courts (Instagram, LinkedIn, mentions légales). Les quatre ne tiennent
+     pas côte à côte, et le dernier se retrouverait seul à la ligne. */
   .footer__links { column-gap: 20px; }
+  .footer__links li:first-child { flex-basis: 100%; }
 
   .service-details__row {
     flex-direction: column;
@@ -2012,6 +2016,14 @@ p, li { text-wrap: pretty; }
   .about__cards { --cols: 1; }
   .service { --frame-h: 56cqw; }
   .packs__cards { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Téléphones étroits : sur À propos, « Voir les services et tarifs » passe
+   seul sur sa ligne, et les réseaux dessous. Côte à côte, la ligne se
+   couperait juste avant un point de séparation. */
+@media (max-width: 370px) {
+  .about__links a:first-child { display: block; width: fit-content; }
+  .about__links a:first-child + span { display: none; }
 }
 
 /* ── Mouvement réduit ────────────────────────────────────────────────── */
