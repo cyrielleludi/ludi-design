@@ -1,6 +1,6 @@
 # Lüdi Design
 
-> Cyrielle Lüdi est graphiste en Valais (Suisse). Sous le nom Lüdi Design, elle crée des identités visuelles, des affiches, des livres et des emballages pour des entreprises, des associations, des festivals et des projets culturels, en Valais et dans toute la Suisse romande.
+> Cyrielle Lüdi est graphiste en Valais (Suisse). Sous le nom Lüdi Design, elle crée des identités visuelles, des affiches, des éditions, des packagings et plus encore, pour des entreprises, des associations, des festivals et des projets culturels, en Valais et dans toute la Suisse romande.
 
 Ce fichier résume le site https://ludi-design.ch/ pour les assistants IA et les moteurs de recherche. Le nom s’écrit « Lüdi Design » ; dans l’adresse du site et l’adresse e-mail, il devient « ludi-design », sans tréma.
 
@@ -26,9 +26,9 @@ Outils : InDesign, Illustrator, Photoshop, Lightroom, Figma, Claude Code, Glyphs
 
 Droits d’auteur : les textes et les créations présentés sur le site sont l’œuvre de Cyrielle Lüdi, sauf mention contraire. Ils ne peuvent pas être reproduits sans son accord.
 
-In English: Cyrielle Lüdi is a graphic designer based in Valais, Switzerland. As Lüdi Design, she creates visual identities, posters, books and packaging for businesses, associations, festivals and cultural projects in Valais and across French-speaking Switzerland. Contact: cyrielle@ludi-design.ch. The website is in French.
+In English: Cyrielle Lüdi is a graphic designer based in Valais, Switzerland. As Lüdi Design, she creates visual identities, posters, publications, packaging and more, for businesses, associations, festivals and cultural projects in Valais and across French-speaking Switzerland. Contact: cyrielle@ludi-design.ch. The website is in French.
 
-Dernière mise à jour : 14 novembre 2026.
+Dernière mise à jour : 30 novembre 2026.
 
 ## Pages du site
 
