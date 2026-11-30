@@ -1702,6 +1702,15 @@ p, li { text-wrap: pretty; }
     --page-pad-x: 22px;
     --logo-h: 44px;
     --header-pad: 16px;
+    /* Espace laissé libre en bas de l'écran. Selon le téléphone et le
+       navigateur, une barre flottante (adresse, onglets, geste d'accueil)
+       recouvre le bas de la page : rien d'utile ne doit s'y trouver. Il
+       grandit avec la hauteur de l'écran, de 28 à 84 px. */
+    --floor: clamp(28px, 17.5vh - 56px, 84px);
+  }
+
+  @supports (height: 100svh) {
+    :root { --floor: clamp(28px, 17.5svh - 56px, 84px); }
   }
 
   html { scroll-padding-top: 80px; }
@@ -1827,7 +1836,7 @@ p, li { text-wrap: pretty; }
     top: 28px;
     left: 28px;
     width: calc(100% - 56px);
-    height: calc(100% - var(--band) + 12px);
+    height: calc(100% - var(--band) - var(--floor) + 12px);
   }
 
   /* Voile de la couleur du fond, en fondu par un masque : il change de
@@ -1838,15 +1847,18 @@ p, li { text-wrap: pretty; }
     left: 0;
     right: 0;
     bottom: 0;
-    height: var(--band);
+    height: calc(var(--band) + var(--floor));
     background: var(--project-bg, var(--cream));
-    -webkit-mask-image: linear-gradient(to top, #000 70%, transparent);
-    mask-image: linear-gradient(to top, #000 70%, transparent);
+    -webkit-mask-image: linear-gradient(to top, #000 calc(var(--floor) + var(--band) * 0.7), transparent);
+    mask-image: linear-gradient(to top, #000 calc(var(--floor) + var(--band) * 0.7), transparent);
     transition: background-color .4s ease;
   }
 
-  /* Le carrousel couvre toute la case : on le fait glisser n'importe où. */
+  /* Le carrousel couvre la case, sauf l'espace libre du bas : la bande des
+     titres, mesurée depuis le bas de la liste, remonte d'autant. On fait
+     glisser la liste n'importe où au-dessus. */
   .home__panel {
+    bottom: calc(var(--page-pad-x) + var(--floor));
     z-index: 1;
     padding: 0 20px;
     background: none;
@@ -1874,6 +1886,10 @@ p, li { text-wrap: pretty; }
        toucher le visuel ouvre le projet. */
     clip-path: none;
   }
+
+  /* Planche agrandie : les boutons « précédente » et « suivante » restent
+     au-dessus de la barre du navigateur. */
+  .viewer__bar { bottom: calc(20px + var(--floor)); }
 
   /* Pages intérieures */
   .page { padding-bottom: 10px; }
@@ -1955,7 +1971,7 @@ p, li { text-wrap: pretty; }
    ───────────────────────────────────────────────────────────────────── */
 
 @media (max-width: 860px) and (orientation: landscape) and (max-height: 520px) {
-  .view--home { --band: 0px; }
+  .view--home { --band: 0px; --floor: 0px; }
 
   .home__hero {
     top: 16px;
