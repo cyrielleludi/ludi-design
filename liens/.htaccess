@@ -1,0 +1,12 @@
+# Page des liens (cible du QR code de la carte de visite).
+
+# Fiche contact : avec ce type, l'iPhone et Android proposent « Ajouter aux contacts ».
+<IfModule mod_mime.c>
+  AddType text/vcard .vcf
+  AddCharset utf-8 .vcf
+</IfModule>
+
+# La page et la fiche restent hors des moteurs de recherche.
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex"
+</IfModule>

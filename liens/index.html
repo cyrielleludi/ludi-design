@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liens — Lüdi Design</title>
+<meta name="description" content="Cyrielle Lüdi, graphiste en Valais : site internet, Instagram, LinkedIn et e-mail.">
+<!-- Page du QR code de la carte de visite : gardée hors des moteurs de recherche. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFF3D9">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_CH">
+<meta property="og:site_name" content="Lüdi Design">
+<meta property="og:title" content="Cyrielle Lüdi, graphiste en Valais">
+<meta property="og:description" content="Site internet, Instagram, LinkedIn et e-mail.">
+<meta property="og:url" content="https://ludi-design.ch/liens/">
+<meta property="og:image" content="https://ludi-design.ch/assets/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="/assets/favicon-96.png" sizes="96x96" type="image/png">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Polices du site (hébergées sur ludi-design.ch, rien n'est chargé ailleurs). */
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/assets/fonts/instrument-sans-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/assets/fonts/instrument-serif-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/assets/fonts/instrument-serif-italic-latin.woff2') format('woff2');
+}
+
+:root {
+  --cream: #FFF3D9;
+  --white: #ffffff;
+  --ink: #1d1d1b;
+  --muted: #6f6f6a;
+  --gold: #8a7a4f;
+  --mark: #F2E7CE;   /* filigrane : l'encre à 6 % sur le crème */
+  --sans: 'Instrument Sans', Helvetica, Arial, sans-serif;
+  --serif: 'Instrument Serif', Georgia, serif;
+  --pad: 22px;
+  --ease-out: cubic-bezier(.22, .61, .36, 1);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+
+.wrap {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}
+
+/* En-tête crème, avec l'icône en filigrane comme sur la carte de visite. */
+.hero { position: relative; overflow: hidden; background: var(--cream); }
+.hero__inner { position: relative; padding-top: 16px; padding-bottom: 44px; }
+.hero__mark {
+  position: absolute;
+  left: 50%;
+  top: -64px;
+  height: 540px;
+  width: auto;
+  fill: var(--mark);
+  pointer-events: none;
+}
+.id, .hero__title, .hero__text { position: relative; }
+
+/* Logo recomposé pour le téléphone (charte, page 11) : icône 44 px, nom 19 px, métier 11 px. */
+.id { display: inline-flex; align-items: center; gap: 12px; }
+.id__icon { display: block; height: 44px; width: auto; }
+.id__text { display: flex; flex-direction: column; gap: 4px; }
+.id__name { font-family: var(--serif); font-size: 19px; line-height: 1; }
+.id__role { font-size: 11px; line-height: 1.2; letter-spacing: 0.16em; text-transform: uppercase; }
+
+.hero__title {
+  margin: 76px 0 0;
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+.hero__title em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.14em;
+  letter-spacing: 0;
+}
+.hero__text { margin: 14px 0 0; max-width: 31ch; font-size: 16px; line-height: 1.5; }
+
+/* Listes de liens, dans l'esprit de la liste des projets du site. */
+.group { padding-top: 30px; }
+.group + .group { padding-top: 34px; }
+.group__label {
+  margin: 0 0 4px;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.links { list-style: none; margin: 0; padding: 0; }
+.links li + li { border-top: 1px solid rgba(29, 29, 27, .12); }
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 72px;
+  padding: 12px 0;
+  transition: color .2s ease;
+}
+.link__text { flex: 1; min-width: 0; }
+.link__name { display: block; font-size: 20px; line-height: 1.15; }
+.link__meta { display: block; margin-top: 4px; font-size: 13px; line-height: 1.3; color: var(--muted); }
+.link__meta--mail { font-family: var(--serif); font-style: italic; font-size: 16px; line-height: 1.2; }
+
+.link__go {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--ink);
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform .25s var(--ease-out), background-color .2s ease;
+}
+.chevron {
+  width: 8px;
+  height: 8px;
+  border-top: 1.6px solid #fff;
+  border-right: 1.6px solid #fff;
+  transform: rotate(45deg);
+  margin-left: -3px;
+}
+.plus { position: relative; width: 12px; height: 12px; }
+.plus::before,
+.plus::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 1.6px;
+  background: #fff;
+  transform: translate(-50%, -50%);
+}
+.plus::after { transform: translate(-50%, -50%) rotate(90deg); }
+
+@media (hover: hover) {
+  .link:hover { color: var(--gold); }
+  .link:hover .link__go { background: var(--gold); transform: translateX(4px); }
+}
+.link:focus-visible,
+.id:focus-visible,
+.foot a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 44px 0 32px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.foot a { color: var(--ink); }
+
+@media (min-width: 720px) {
+  :root { --pad: 44px; }
+  .hero__inner { padding-top: 28px; padding-bottom: 64px; }
+  .hero__mark { top: -90px; height: 680px; }
+  .hero__title { margin-top: 104px; font-size: 44px; }
+  .hero__text { font-size: 17px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link, .link__go { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero__inner">
+    <svg class="hero__mark" viewBox="228.308 181.753 2482.67 4131.098" aria-hidden="true" focusable="false"><path d="M284.459,3069.511c-37.434,0 -56.151,-13.369 -56.151,-40.108c0,-29.412 26.738,-48.129 80.215,-56.151l80.215,-12.032c58.825,-8.022 99.601,-22.059 122.329,-42.113c22.728,-20.054 39.439,-58.156 50.135,-114.307l545.465,-2358.335c13.369,-56.151 13.369,-93.585 0,-112.302c-13.369,-18.717 -46.792,-33.423 -100.269,-44.119l-80.215,-16.043c-34.76,-8.022 -52.14,-22.728 -52.14,-44.119c0,-32.086 24.065,-48.129 72.194,-48.129l725.95,0c40.108,-0 56.151,16.043 48.129,48.129c-5.348,24.065 -22.728,38.771 -52.14,44.119l-112.302,16.043c-58.825,8.022 -98.932,22.728 -120.323,44.119c-21.391,21.391 -38.771,60.162 -52.14,116.312l-521.401,2246.034c-21.391,96.259 -8.022,165.779 40.108,208.56c48.129,42.782 117.649,64.172 208.56,64.172c101.606,0 205.886,-38.771 312.84,-116.312c106.954,-77.542 195.191,-199.202 264.711,-364.98l120.323,-280.754c13.369,-34.76 34.76,-52.14 64.172,-52.14c40.108,0 53.477,22.728 40.108,68.183l-224.603,754.026c-16.043,61.499 -56.151,92.248 -120.323,92.248l-1283.448,0Z"/><path d="M493.019,4312.851c-37.434,0 -56.151,-13.369 -56.151,-40.108c0,-29.412 26.738,-48.129 80.215,-56.151l80.215,-12.032c58.825,-8.022 99.601,-22.059 122.329,-42.113c22.728,-20.054 39.439,-58.156 50.135,-114.307l545.465,-2358.335c13.369,-56.151 13.369,-93.585 0,-112.302c-13.369,-18.717 -46.792,-33.423 -100.269,-44.119l-80.215,-16.043c-34.76,-8.022 -52.14,-22.728 -52.14,-44.119c0,-32.086 24.065,-48.129 72.194,-48.129l806.166,0c229.951,-0 412.441,84.895 547.471,254.684c135.029,169.789 202.544,421.8 202.544,756.031c0,245.994 -38.771,481.961 -116.312,707.902c-77.542,225.94 -181.822,426.479 -312.84,601.616c-131.019,175.137 -280.086,313.509 -447.201,415.115c-167.116,101.606 -341.584,152.409 -523.406,152.409l-818.198,0Zm838.252,-104.28c152.409,0 295.46,-56.151 429.153,-168.453c133.692,-112.302 251.342,-265.38 352.948,-459.234c101.606,-193.854 181.153,-412.441 238.641,-655.762c57.488,-243.32 86.232,-494.662 86.232,-754.026c0,-213.908 -44.119,-374.339 -132.356,-481.293c-88.237,-106.954 -211.234,-160.431 -368.991,-160.431c-200.539,0 -323.536,97.596 -368.991,292.787l-481.293,2093.624c-24.065,106.954 -14.038,182.49 30.081,226.609c44.119,44.119 115.644,66.178 214.576,66.178Z"/></svg>
+
+    <a class="id" href="https://ludi-design.ch/" aria-label="Lüdi Design, graphiste en Valais : accueil du site">
+      <img class="id__icon" src="/assets/logo.svg" alt="" width="29" height="44">
+      <span class="id__text" aria-hidden="true">
+        <span class="id__name">Lüdi Design</span>
+        <span class="id__role">Graphiste en Valais</span>
+      </span>
+    </a>
+
+    <h1 class="hero__title">Bonjour, moi c’est <em>Cyrielle</em>.</h1>
+    <p class="hero__text">Graphiste en Valais, je crée des identités visuelles, des affiches, des éditions, des packagings et plus encore.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <!--
+    Pour modifier un lien : changer le href (l'adresse) et les textes de la ligne.
+    Pour en ajouter un : copier un <li> entier et l'adapter.
+    Le QR code de la carte pointe vers cette page : son adresse (ludi-design.ch/liens/)
+    ne doit pas changer, mais tout son contenu peut évoluer.
+    Ordre des liens : le site, puis les réseaux (Instagram, puis LinkedIn). Un futur
+    TikTok se place entre Instagram et LinkedIn.
+    Pas de numéro de téléphone ici : il figure seulement sur la carte de visite.
+  -->
+  <section class="group" aria-labelledby="decouvrir">
+    <h2 class="group__label" id="decouvrir">Découvrir</h2>
+    <ul class="links">
+      <li>
+        <a class="link" href="https://ludi-design.ch/">
+          <span class="link__text">
+            <span class="link__name">Mon site internet</span>
+            <span class="link__meta">Portfolio, services et tarifs</span>
+          </span>
+          <span class="link__go" aria-hidden="true"><span class="chevron"></span></span>
+        </a>
+      </li>
+      <li>
+        <a class="link" href="https://www.instagram.com/ludidesign.ch/">
+          <span class="link__text">
+            <span class="link__name">Instagram</span>
+            <span class="link__meta">@ludidesign.ch</span>
+          </span>
+          <span class="link__go" aria-hidden="true"><span class="chevron"></span></span>
+        </a>
+      </li>
+      <li>
+        <a class="link" href="https://www.linkedin.com/in/cyrielle-ludi/">
+          <span class="link__text">
+            <span class="link__name">LinkedIn</span>
+            <span class="link__meta">Cyrielle Lüdi</span>
+          </span>
+          <span class="link__go" aria-hidden="true"><span class="chevron"></span></span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="group" aria-labelledby="contact">
+    <h2 class="group__label" id="contact">Me contacter</h2>
+    <ul class="links">
+      <li>
+        <a class="link" href="mailto:cyrielle@ludi-design.ch">
+          <span class="link__text">
+            <span class="link__name">E-mail</span>
+            <span class="link__meta link__meta--mail">cyrielle@ludi-design.ch</span>
+          </span>
+          <span class="link__go" aria-hidden="true"><span class="chevron"></span></span>
+        </a>
+      </li>
+      <li>
+        <a class="link" href="cyrielle-ludi.vcf">
+          <span class="link__text">
+            <span class="link__name">Ajouter à mes contacts</span>
+            <span class="link__meta">Nom, e-mail et site d’un seul geste</span>
+          </span>
+          <span class="link__go" aria-hidden="true"><span class="plus"></span></span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <footer class="foot">
+    <span>© 2026 Cyrielle Lüdi</span>
+    <a href="https://ludi-design.ch/">ludi-design.ch</a>
+  </footer>
+</main>
+
+</body>
+</html>
